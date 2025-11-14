@@ -1,4 +1,5 @@
 {
   "name": "rn-starting-project",
-  "slug": "rn-starting-project"
+  "slug": "rn-starting-project",
+  "backgroundColor": "#1e085a"
 }

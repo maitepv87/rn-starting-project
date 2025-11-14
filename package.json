@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "homepage": "http://killdream.github.com/Black",
   "author": "Quildreen Motta (http://killdream.github.com/)",
-  "main": "./src/black.js",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@react-navigation/native": "^7.1.19",
+    "expo": "^54.0.23",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "expo-status-bar": "~3.0.8"
+  }
 }
