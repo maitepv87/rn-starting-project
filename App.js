@@ -1,6 +1,15 @@
 import { useState } from "react";
-import { StyleSheet, View, FlatList, Button } from "react-native";
-// import { StatusBar } from "expo-status-bar";
+import {
+  StyleSheet,
+  View,
+  FlatList,
+  Text,
+  useColorScheme,
+  Pressable,
+} from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { COLORS } from "./src/theme/colors";
 
 import GoalItem from "./src/components/GoalItem";
 import GoalInput from "./src/components/GoalInput";
@@ -31,15 +40,15 @@ export default function App() {
     });
   };
 
+  const scheme = useColorScheme();
+
   return (
-    <>
-      {/* <StatusBar style="light"/> */}
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <View style={styles.appContainer}>
-        <Button
-          title="Add New Goal!"
-          color="#5e0acc"
-          onPress={startAddGoalHandler}
-        />
+        <Pressable style={styles.primaryButton} onPress={startAddGoalHandler}>
+          <Text style={styles.buttonText}>Add New Goal!</Text>
+        </Pressable>
 
         <GoalInput
           visible={modalVisible}
@@ -64,25 +73,34 @@ export default function App() {
             }}
             alwaysBounceVertical={false}
           />
-          {/* <ScrollView alwaysBounceVertical={false}>
-          {courseGoals.map((goal) => (
-            <View style={styles.goalItem} key={goal}>
-              <Text style={styles.goalText}>{goal}</Text>
-            </View>
-          ))}
-        </ScrollView> */}
         </View>
       </View>
-    </>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
   appContainer: {
     flex: 1,
     paddingTop: 50,
     paddingHorizontal: 16,
-    backgroundColor: "#1e085a",
+    backgroundColor: COLORS.background,
+  },
+  primaryButton: {
+    backgroundColor: COLORS.primary,
+    padding: 14,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 16,
+  },
+  buttonText: {
+    color: "#fff",
+    fontWeight: "bold",
+    fontSize: 16,
   },
   goalsContainer: {
     flex: 5,

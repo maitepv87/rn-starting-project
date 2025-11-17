@@ -7,6 +7,7 @@ import {
   Modal,
   Image,
 } from "react-native";
+import { COLORS } from "../theme/colors";
 
 export default function GoalInput({ onAddProp, visible, onCancel }) {
   const [enteredGoalText, setEnteredGoalText] = useState("");
@@ -21,24 +22,30 @@ export default function GoalInput({ onAddProp, visible, onCancel }) {
   };
 
   return (
-    <Modal visible={visible} animationType="slide">
-      <View style={styles.inputContainer}>
-        <Image
-          sourse={require("../../assets/images/goal.png")}
-          style={styles.image}
-        />
-        <TextInput
-          style={styles.textInput}
-          placeholder="Your course goal!"
-          onChangeText={goalInputHandler}
-          value={enteredGoalText}
-        />
-        <View style={styles.buttonContainer}>
-          <View style={styles.button}>
-            <Button title="Cancel" onPress={onCancel} color="#f31282" />
-          </View>
-          <View style={styles.button}>
-            <Button title="Add Goal" onPress={addGoalHandler} color="#b180f0" />
+    <Modal visible={visible} animationType="slide" transparent={true}>
+      <View style={styles.modalOverlay}>
+        <View style={styles.inputContainer}>
+          <Image
+            source={require("../../assets/images/goal.png")}
+            style={styles.image}
+          />
+          <TextInput
+            style={styles.textInput}
+            placeholder="Your course goal!"
+            onChangeText={goalInputHandler}
+            value={enteredGoalText}
+          />
+          <View style={styles.buttonContainer}>
+            <View style={styles.button}>
+              <Button title="Cancel" onPress={onCancel} color="#f31282" />
+            </View>
+            <View style={styles.button}>
+              <Button
+                title="Add Goal"
+                onPress={addGoalHandler}
+                color="#b180f0"
+              />
+            </View>
           </View>
         </View>
       </View>
@@ -47,34 +54,39 @@ export default function GoalInput({ onAddProp, visible, onCancel }) {
 }
 
 const styles = StyleSheet.create({
-  inputContainer: {
+  modalOverlay: {
     flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
     justifyContent: "center",
     alignItems: "center",
-    padding: 16,
-    backgroundColor: "#311b6b",
+  },
+  inputContainer: {
+    width: "90%",
+    borderRadius: 12,
+    padding: 20,
+    backgroundColor: COLORS.surface,
   },
   textInput: {
     borderWidth: 1,
-    borderColor: "#e4d0ff",
-    backgroundColor: "#e4d0ff",
-    color: "#120438",
+    borderColor: COLORS.primary,
+    backgroundColor: "#fff",
+    color: COLORS.text,
     borderRadius: 6,
     width: "100%",
-    marginRight: 8,
-    padding: 16,
+    padding: 12,
   },
   buttonContainer: {
     marginTop: 16,
     flexDirection: "row",
+    justifyContent: "space-between",
   },
   button: {
-    width: 100,
+    flex: 1,
     marginHorizontal: 8,
   },
   image: {
     width: 100,
     height: 100,
-    margin: 20,
+    marginBottom: 20,
   },
 });

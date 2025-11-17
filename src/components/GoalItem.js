@@ -1,4 +1,5 @@
 import { StyleSheet, View, Text, Pressable } from "react-native";
+import { COLORS } from "../theme/colors";
 
 export default function GoalItem({ id, text, onDelete }) {
   return (
@@ -17,14 +18,19 @@ export default function GoalItem({ id, text, onDelete }) {
 const styles = StyleSheet.create({
   goalItem: {
     margin: 8,
-    borderRadius: 6,
-    backgroundColor: "#5e0acc",
+    borderRadius: 8,
+    backgroundColor: COLORS.secondary,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
   },
   pressedItem: {
-    opacity: 0.5,
+    opacity: 0.7,
   },
   goalText: {
-    color: "white",
-    padding: 8,
+    color: "#fff",
+    padding: 12,
+    fontSize: 15,
   },
 });
